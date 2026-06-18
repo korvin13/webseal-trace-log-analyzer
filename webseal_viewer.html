@@ -443,7 +443,10 @@
                     <span id="filteredCount"></span>
                 </div>
             </div>
-            <button id="loadFileBtn" style="display: none; padding: 8px 16px; background: white; color: #667eea; border: 2px solid white; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 14px;">📁 Load New File</button>
+            <div style="display: flex; gap: 10px;">
+                <button id="exportBtn" style="display: none; padding: 8px 16px; background: white; color: #667eea; border: 2px solid white; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 14px;">💾 Export Filtered</button>
+                <button id="loadFileBtn" style="display: none; padding: 8px 16px; background: white; color: #667eea; border: 2px solid white; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 14px;">📁 Load New File</button>
+            </div>
         </div>
     </div>
 
@@ -521,6 +524,7 @@
         const uploadZone = document.getElementById('uploadZone');
         const fileInput = document.getElementById('fileInput');
         const loadFileBtn = document.getElementById('loadFileBtn');
+        const exportBtn = document.getElementById('exportBtn');
         const filters = document.getElementById('filters');
         const requestList = document.getElementById('requestList');
         const totalRequestsEl = document.getElementById('totalRequests');
@@ -541,6 +545,50 @@
         // Upload zone events
         uploadZone.addEventListener('click', () => fileInput.click());
         loadFileBtn.addEventListener('click', () => fileInput.click());
+        
+        // Export button event
+        exportBtn.addEventListener('click', () => {
+            if (filteredRequests.length === 0) {
+                alert('No requests to export. Please load a file and apply filters if needed.');
+                return;
+            }
+            
+            // Create export data
+            const exportData = {
+                total_requests: filteredRequests.length,
+                exported_at: new Date().toISOString(),
+                filters_applied: {
+                    source_ip: filterSourceIp.value || null,
+                    url: filterUrl.value || null,
+                    method: filterMethod.value || null,
+                    response_code: filterResponseCode.value || null,
+                    flow_type: filterFlowType.value || null
+                },
+                requests: filteredRequests
+            };
+            
+            // Convert to JSON
+            const jsonString = JSON.stringify(exportData, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            
+            // Create download link
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `webseal_filtered_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Show success message
+            const originalText = exportBtn.textContent;
+            exportBtn.textContent = '✅ Exported!';
+            setTimeout(() => {
+                exportBtn.textContent = originalText;
+            }, 2000);
+        });
+        
         uploadZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             uploadZone.classList.add('dragover');
@@ -597,6 +645,7 @@
             requestList.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading and parsing file...</p></div>';
             uploadZone.style.display = 'none';
             loadFileBtn.style.display = 'inline-block';
+            exportBtn.style.display = 'inline-block';
 
             const reader = new FileReader();
             reader.onload = (e) => {
