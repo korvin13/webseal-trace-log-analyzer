@@ -1,115 +1,115 @@
 # 🚀 GitHub Setup Instructions
 
-Пошаговая инструкция для публикации проекта на GitHub.
+Step-by-step guide to publish this project on GitHub.
 
-## Шаг 1: Проверка Git
+## Step 1: Check Git Installation
 
-Проверьте, установлен ли git:
+Check if git is installed:
 
 ```bash
 git --version
 ```
 
-Если git не установлен:
-- **macOS**: `brew install git` или скачайте с https://git-scm.com
-- **Linux**: `sudo apt-get install git` или `sudo yum install git`
-- **Windows**: скачайте с https://git-scm.com
+If git is not installed:
+- **macOS**: `brew install git` or download from https://git-scm.com
+- **Linux**: `sudo apt-get install git` or `sudo yum install git`
+- **Windows**: download from https://git-scm.com
 
-## Шаг 2: Настройка Git (если ещё не настроен)
+## Step 2: Configure Git (if not already configured)
 
 ```bash
-# Укажите ваше имя
+# Set your name
 git config --global user.name "Your Name"
 
-# Укажите ваш email (тот же, что на GitHub)
+# Set your email (same as on GitHub)
 git config --global user.email "your.email@example.com"
 
-# Проверьте настройки
+# Verify settings
 git config --list
 ```
 
-## Шаг 3: Создание репозитория на GitHub
+## Step 3: Create Repository on GitHub
 
-1. Откройте https://github.com
-2. Войдите в свой аккаунт
-3. Нажмите "+" в правом верхнем углу → "New repository"
-4. Заполните:
-   - **Repository name**: `webseal-log-analyzer` (или другое имя)
+1. Open https://github.com
+2. Sign in to your account
+3. Click "+" in top right corner → "New repository"
+4. Fill in:
+   - **Repository name**: `webseal-log-analyzer` (or other name)
    - **Description**: `Production-grade parser and visualizer for IBM WebSEAL pdweb.debug logs`
-   - **Public** или **Private** (на ваш выбор)
-   - ❌ НЕ ставьте галочки на "Add README" и "Add .gitignore" (у нас уже есть)
-5. Нажмите "Create repository"
+   - **Public** or **Private** (your choice)
+   - ❌ DO NOT check "Add README" or "Add .gitignore" (we already have them)
+5. Click "Create repository"
 
-## Шаг 4: Инициализация локального репозитория
+## Step 4: Initialize Local Repository
 
-Выполните команды в директории проекта:
+Execute commands in project directory:
 
 ```bash
-# Инициализация git репозитория
+# Initialize git repository
 git init
 
-# Добавление всех файлов
+# Add all files
 git add .
 
-# Первый коммит
+# First commit
 git commit -m "Initial commit: WebSEAL Log Parser & Viewer"
 
-# Переименование ветки в main (если нужно)
+# Rename branch to main (if needed)
 git branch -M main
 ```
 
-## Шаг 5: Подключение к GitHub
+## Step 5: Connect to GitHub
 
-Замените `YOUR_USERNAME` и `REPO_NAME` на ваши значения:
+Replace `YOUR_USERNAME` and `REPO_NAME` with your values:
 
 ```bash
-# Добавление remote репозитория
+# Add remote repository
 git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
 
-# Проверка
+# Verify
 git remote -v
 ```
 
-## Шаг 6: Отправка кода на GitHub
+## Step 6: Push Code to GitHub
 
 ```bash
-# Первая отправка
+# First push
 git push -u origin main
 ```
 
-При первой отправке GitHub может запросить аутентификацию:
+On first push, GitHub may request authentication:
 
-### Вариант A: Personal Access Token (рекомендуется)
+### Option A: Personal Access Token (recommended)
 
-1. Откройте https://github.com/settings/tokens
+1. Open https://github.com/settings/tokens
 2. "Generate new token" → "Generate new token (classic)"
-3. Выберите срок действия и права доступа (минимум `repo`)
-4. Скопируйте токен (он больше не будет показан!)
-5. При запросе пароля вставьте токен вместо пароля
+3. Select expiration and access rights (minimum `repo`)
+4. Copy token (it won't be shown again!)
+5. When prompted for password, paste token instead of password
 
-### Вариант B: SSH ключ
+### Option B: SSH Key
 
 ```bash
-# Генерация SSH ключа
+# Generate SSH key
 ssh-keygen -t ed25519 -C "your.email@example.com"
 
-# Копирование публичного ключа
+# Copy public key
 cat ~/.ssh/id_ed25519.pub
 
-# Добавьте ключ на GitHub:
+# Add key on GitHub:
 # Settings → SSH and GPG keys → New SSH key
 ```
 
-Затем измените remote URL:
+Then change remote URL:
 
 ```bash
 git remote set-url origin git@github.com:YOUR_USERNAME/REPO_NAME.git
 git push -u origin main
 ```
 
-## Шаг 7: Проверка
+## Step 7: Verification
 
-Откройте ваш репозиторий на GitHub и убедитесь, что все файлы загружены:
+Open your repository on GitHub and verify all files are uploaded:
 
 - ✅ README.md
 - ✅ USAGE_EXAMPLES.md
@@ -117,72 +117,72 @@ git push -u origin main
 - ✅ .gitignore
 - ✅ webseal_parser.py
 - ✅ webseal_viewer.html
-- ❌ files/pdweb.debug.log (должен быть исключён)
+- ❌ files/pdweb.debug.log (should be excluded)
 
-## Дальнейшая работа
+## Further Work
 
-### Добавление изменений
+### Adding Changes
 
 ```bash
-# Посмотреть статус
+# Check status
 git status
 
-# Добавить изменённые файлы
+# Add modified files
 git add filename.py
-# или все файлы
+# or all files
 git add .
 
-# Создать коммит
-git commit -m "Описание изменений"
+# Create commit
+git commit -m "Description of changes"
 
-# Отправить на GitHub
+# Push to GitHub
 git push
 ```
 
-### Создание веток
+### Creating Branches
 
 ```bash
-# Создать новую ветку
+# Create new branch
 git checkout -b feature-name
 
-# Переключиться на main
+# Switch to main
 git checkout main
 
-# Слить ветку
+# Merge branch
 git merge feature-name
 ```
 
-### Полезные команды
+### Useful Commands
 
 ```bash
-# История коммитов
+# Commit history
 git log --oneline
 
-# Отменить изменения в файле
+# Undo changes in file
 git checkout -- filename
 
-# Посмотреть изменения
+# View changes
 git diff
 
-# Клонировать репозиторий
+# Clone repository
 git clone https://github.com/YOUR_USERNAME/REPO_NAME.git
 ```
 
-## Настройка GitHub Pages (опционально)
+## Setup GitHub Pages (optional)
 
-Если хотите разместить визуализатор онлайн:
+If you want to host the visualizer online:
 
-1. В настройках репозитория → Pages
+1. In repository settings → Pages
 2. Source: Deploy from a branch
 3. Branch: main, folder: / (root)
 4. Save
 
-Визуализатор будет доступен по адресу:
+Visualizer will be available at:
 `https://YOUR_USERNAME.github.io/REPO_NAME/webseal_viewer.html`
 
-## Добавление бейджей в README
+## Add Badges to README
 
-Можете добавить в начало README.md:
+You can add to the beginning of README.md:
 
 ```markdown
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -192,27 +192,27 @@ git clone https://github.com/YOUR_USERNAME/REPO_NAME.git
 
 ## Troubleshooting
 
-### Ошибка: "remote origin already exists"
+### Error: "remote origin already exists"
 
 ```bash
 git remote remove origin
 git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
 ```
 
-### Ошибка: "failed to push some refs"
+### Error: "failed to push some refs"
 
 ```bash
-# Сначала получите изменения с GitHub
+# First pull changes from GitHub
 git pull origin main --rebase
 git push
 ```
 
-### Ошибка аутентификации
+### Authentication error
 
-- Убедитесь, что используете правильный токен или SSH ключ
-- Проверьте права доступа токена
-- Попробуйте SSH вместо HTTPS или наоборот
+- Make sure you're using correct token or SSH key
+- Check token access rights
+- Try SSH instead of HTTPS or vice versa
 
 ---
 
-**Готово!** Ваш проект теперь на GitHub 🎉
+**Done!** Your project is now on GitHub 🎉
